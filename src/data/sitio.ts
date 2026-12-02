@@ -29,13 +29,7 @@ export const preguntasFrecuentes: PreguntaFrecuente[] = [
 		id: "confirmacion",
 		pregunta: "¿Cuándo queda confirmada mi inscripción?",
 		respuesta:
-			"Al enviar el comprobante tu lugar queda reservado mientras se revisa el pago. La inscripción queda confirmada cuando la organización verifica el pago en la hoja de inscripciones; en ese momento te llega por email la entrada con QR.",
-	},
-	{
-		id: "cupo",
-		pregunta: "¿Qué pasa cuando se completan los cupos de pileta?",
-		respuesta:
-			"Pileta General y Pileta Challenger comparten un cupo. Cada inscripción pendiente reserva un lugar; al aprobarse, sigue ocupado y, si se rechaza, se libera. Cuando se completa, se cierran ambas entradas de pileta.",
+			"La inscripción queda confirmada cuando la organización verifica el pago en la hoja de inscripciones; en ese momento te llega por email la entrada con QR.",
 	},
 	{
 		id: "socios",

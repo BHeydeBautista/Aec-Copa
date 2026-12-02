@@ -1,6 +1,14 @@
 import type { TipoEntrada, TipoEntradaId } from "@/types";
 
 export const CUPO_PILETA_TOTAL = 40;
+/**
+ * Límite compartido de pileta. En false se aceptan inscripciones sin tope.
+ * Para volver a limitar: true acá y LIMITAR_CUPO_PILETA = true en docs/google-apps-script.gs.
+ */
+export const LIMITAR_CUPO_PILETA = false;
+const cupoPileta = LIMITAR_CUPO_PILETA
+	? ({ etiqueta: "Cupo limitado", cupo: { total: CUPO_PILETA_TOTAL } } as const)
+	: {};
 
 export const tiposEntrada: TipoEntrada[] = [
 	{
@@ -9,9 +17,8 @@ export const tiposEntrada: TipoEntrada[] = [
 		nombre: "Pileta General",
 		descripcion: "Participación en la clínica dentro del agua.",
 		precio: 20000,
-		etiqueta: "Cupo limitado",
+		...cupoPileta,
 		beneficios: ["Clínica completa en pileta", "Corrección técnica", "Acceso a tribuna"],
-		cupo: { total: CUPO_PILETA_TOTAL },
 		maxCantidad: 1,
 	},
 	{
@@ -21,13 +28,9 @@ export const tiposEntrada: TipoEntrada[] = [
 		descripcion: "Precio especial para nadadores inscriptos en la Copa Challenger.",
 		observacion: "Nadador de la Copa Challenger: queda a observación de la organización.",
 		precio: 15000,
-		etiqueta: "Cupo limitado",
+		...cupoPileta,
 		destacado: true,
 		beneficios: ["Clínica completa en pileta", "Precio preferencial", "Acceso a tribuna"],
-		cupo: {
-			// Comparte el límite con Pileta General.
-			total: CUPO_PILETA_TOTAL,
-		},
 		maxCantidad: 1,
 	},
 	{

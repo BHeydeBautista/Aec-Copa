@@ -18,8 +18,8 @@
  *     Después, recargá la Sheet para que aparezca el menú "AEC Inscripciones".
  *
  * La organización revisa el comprobante en Drive y usa el menú "AEC Inscripciones"
- * de la Sheet para aprobar/rechazar. Pileta General y Pileta Challenger comparten un máximo
- * de 40 lugares: los pagos pendientes y aprobados reservan lugar; al rechazar un pendiente, se libera.
+ * de la Sheet para aprobar/rechazar. Si LIMITAR_CUPO_PILETA es true, Pileta General y Pileta Challenger
+ * comparten un máximo de CUPO_PILETA_TOTAL lugares (pendientes y aprobados); hoy está desactivado.
  * La aprobación envía por email la entrada con QR verificable. No cambies "estado"
  * manualmente: usá el menú para que el email y el token del QR queden sincronizados.
  * El código de email vence en 10 minutos, permite 5 intentos y limita los reenvíos
@@ -33,6 +33,8 @@ const HOJA = "Inscripciones";
 const MAX_CODIGOS_DIARIOS = 80;
 const TIPOS_CUPO_PILETA = ["pileta-general", "pileta-challenger"];
 const CUPO_PILETA_TOTAL = 40;
+// false = sin tope de pileta (se aceptan y aprueban inscripciones aunque pasen CUPO_PILETA_TOTAL).
+const LIMITAR_CUPO_PILETA = false;
 const PRECIO_PROMOCIONAL = 15000;
 const PRECIO_GENERAL = 20000;
 
@@ -202,7 +204,7 @@ function aprobarPagoSeleccionado() {
     const tipo = String(valorFila_(contexto, "tipoEntrada"));
     const cantidad = Math.max(1, Number(valorFila_(contexto, "cantidad")) || 1);
     const precioActual = Number(valorFila_(contexto, "precioUnitario")) || 0;
-    if (esTipoCupoPileta_(tipo)) {
+    if (LIMITAR_CUPO_PILETA && esTipoCupoPileta_(tipo)) {
       const reservados = contarCuposPiletaReservados_(contexto.hoja, contexto.indices, contexto.fila);
       if (reservados + cantidad > CUPO_PILETA_TOTAL) {
         throw new Error(
@@ -301,7 +303,7 @@ function doPost(e) {
         return json_({ ok: false, error: "El email no está verificado o venció la verificación. Verificalo nuevamente." });
       }
 
-      if (esTipoCupoPileta_(r.tipoEntrada)) {
+      if (LIMITAR_CUPO_PILETA && esTipoCupoPileta_(r.tipoEntrada)) {
         const hojaCupo = obtenerHoja_();
         const datosCupo = hojaCupo.getDataRange().getValues();
         const cabCupo = datosCupo.shift();

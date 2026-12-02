@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { CUPO_PILETA_TOTAL } from "@/data/entradas";
+import { CUPO_PILETA_TOTAL, LIMITAR_CUPO_PILETA } from "@/data/entradas";
 import type { EntradaVerificada, EstadoCupo, InscripcionRegistro } from "@/types";
 
 /**
@@ -90,7 +90,7 @@ export async function obtenerCupo(): Promise<EstadoCupo> {
 	const ocupados = simulados ? Number(simulados) : SCRIPT_URL ? await contarEnGoogle() : await contarLocal();
 	return {
 		tipo: CUPO_TIPO,
-		agotado: ocupados >= CUPO_PILETA_TOTAL,
+		agotado: LIMITAR_CUPO_PILETA && ocupados >= CUPO_PILETA_TOTAL,
 	};
 }
 
@@ -163,7 +163,7 @@ async function guardarLocal(registro: InscripcionRegistro, archivo: File) {
 	await anterior;
 	try {
 		const registros = await leerLocal();
-		if (esTipoCupoPileta(registro.tipoEntrada) && contarReservasLocales(registros) + registro.cantidad > CUPO_PILETA_TOTAL) {
+		if (LIMITAR_CUPO_PILETA && esTipoCupoPileta(registro.tipoEntrada) && contarReservasLocales(registros) + registro.cantidad > CUPO_PILETA_TOTAL) {
 			throw new Error("CUPO_COMPLETO");
 		}
 

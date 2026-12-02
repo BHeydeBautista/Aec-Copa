@@ -51,7 +51,7 @@ export async function POST(request: Request) {
 
 	try {
 		// El precio se recalcula en el servidor: nunca se confía en el total del cliente.
-		const cupo = tipo.zona === "pileta" ? await obtenerCupo() : null;
+		const cupo = tipo.cupo ? await obtenerCupo() : null;
 		if (entradaCerrada(tipo, cupo)) {
 			return responder(
 				{
