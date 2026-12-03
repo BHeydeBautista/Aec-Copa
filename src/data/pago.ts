@@ -3,12 +3,13 @@ import type { ConfiguracionPago } from "@/types";
 /** Cuenta de la Subcomisión de Natación Máster AEC para el pago de la clínica. */
 export const configuracionPago: ConfiguracionPago = {
 	transferencia: {
-		titular: "Hugo Ariel Gieco",
+		titular: "Hugo Ariel Gieco y otros",
 		banco: "Naranja X",
 		alias: "NatacionMaster.AEC",
 		cbu: "4530000800019055475088",
 		cuenta: "1905547508",
-		cuil: "20312775213",
+		nota:
+			"Es una cuenta con varios titulares: según tu banco o billetera puede aparecer como Antonella Florencia Benitez, Hugo Ariel Gieco, Josefina Martin o Andrea Agustina Sanchez Schroeder. Si el alias y el CBU coinciden, transferí tranquilo.",
 	},
 	linkMercadoPago: null,
 	metodos: [

@@ -8,6 +8,8 @@ export interface DatosTransferencia {
 	/** Número de cuenta (caja de ahorro). */
 	cuenta?: string;
 	cuil?: string;
+	/** Aclaración que se muestra debajo de los datos (ej. cuenta con varios titulares). */
+	nota?: string;
 }
 
 export interface MetodoPago {

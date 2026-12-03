@@ -60,6 +60,7 @@ export function PasoPago({ ctrl }: { ctrl: InscripcionFormController }) {
 					</div>
 					{transferencia.cuenta && <CopyField label="Caja de ahorro en pesos" valor={transferencia.cuenta} />}
 					{transferencia.cuil && <CopyField label="CUIL" valor={transferencia.cuil} />}
+					{transferencia.nota && <p className="text-xs leading-relaxed text-muted-foreground">{transferencia.nota}</p>}
 				</div>
 			)}
 
